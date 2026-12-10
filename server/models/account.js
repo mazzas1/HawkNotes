@@ -55,6 +55,7 @@ async function getAllUsers(){
     return await confirm.query(sql)
 }
 
+
 module.exports = {getAllUsers}
 
 
