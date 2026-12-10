@@ -3,11 +3,11 @@ const bcrypt = require("bcrypt")
 
 async function createTable(){
     let sql = `create table if not exists account (
-        accountID int(11) not null unique default 00000000,
+        accountID int(11) not null auto_increment,
         name varchar(40) not null default 'N/A',
         email varchar(30) not null default 'N/A',
         username varchar(15) not null unique default 'username',
-        password varchar(15) not null unique default 'password',
+        password varchar(70) not null default 'password',
         constraint account_pk primary key(accountID)
         )`;
     await con.query (sql);
@@ -42,9 +42,9 @@ async function register(account) {
 
 async function login(account){
     let caccount = await accountExists(account)
-    if(!account) throw Error("username does not exist")
+    if(!caccount) throw Error("username does not exist")
 
-    let match = await bcrypt.compare(account.password, caccount.password)
+    let match = await bcrypt.compare(account.email, caccount.password)
     if(!match) throw Error("wrong password dummy")
 
     return caccount
@@ -52,9 +52,10 @@ async function login(account){
 
 async function getAllUsers(){
     let sql = 'SELECT * FROM account;'
-    return await confirm.query(sql)
+    return await con.query(sql)
 }
 
-module.exports = {getAllUsers}
+
+module.exports = {register,login,getAllUsers}
 
 
